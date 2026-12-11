@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>事故车线索 · 批量导入字段 · 需求说明</title>
+  <style>
+    :root { --bg: #f3f5f7; --ink: #1f1f1f; --sub: #595959; --line: #e6e8eb; --red: #cf1322; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    .lead { margin: 8px 0 0; color: var(--sub); }
+    .card { background: #fff; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: #fafafa; color: var(--sub); font-weight: 550; }
+    td.item, th.item { white-space: nowrap; width: 96px; }
+    .fail { color: var(--red); }
+    .ok { color: #08979c; }
+    figure { margin: 14px 0 0; }
+    img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+    img.template { max-width: 720px; }
+    img.phone { max-width: 280px; }
+    .note { margin-top: 14px; background: #fff566; padding: 10px 12px; font-size: 13px; }
+    .sheet { margin-top: 8px; overflow-x: auto; }
+    .sheet table { min-width: 920px; }
+    .sheet th { background: #d6e4f0; color: var(--ink); font-weight: 550; }
+    .sheet td { background: #fff; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>事故车线索 · 批量导入字段</h1>
+    <p class="lead">线索提报中心「事故车线索」的批量导入，模板新增介绍人姓名、介绍人手机号。导入后这两列出现在列表里，可在设置可见字段中配置，并可导出。</p>
+
+    <section class="card">
+      <h2>改动内容</h2>
+      <p>批量导入事故车线索需要新增字段，在导入模版中新增，【介绍人姓名】【介绍人手机号】，姓名和手机号需要有基础的格式校验。导入的数据均需要在列表中展示，并支持在可见字段里配置和导出。</p>
+      <figure>
+        <img src="assets/accident-clue-import/01-list.png" alt="事故车线索列表和批量导入" />
+      </figure>
+    </section>
+
+    <section class="card">
+      <h2>导入模板</h2>
+      <figure>
+        <img class="template" src="assets/accident-clue-import/02-template.png" alt="当前事故车线索导入模板" />
+      </figure>
+      <p class="note">模板填写说明：车牌号和事故位置为必填项，其他字段均为选填，提报时间不填则默认为导入时间，最大导入数量为200条。介绍人姓名、介绍人手机号填写时需符合格式。黄色表头内容需保留，示例行导入前请删除</p>
+      <div class="sheet">
+        <table>
+          <thead>
+            <tr>
+              <th>提报时间</th>
+              <th>*车牌号</th>
+              <th>*事故位置</th>
+              <th>品牌型号</th>
+              <th>介绍人姓名</th>
+              <th>介绍人手机号</th>
+              <th>备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2024/10/1</td>
+              <td>浙A9Z6N1</td>
+              <td>浙江省杭州市余杭区良睦路</td>
+              <td>奥迪</td>
+              <td>王敏</td>
+              <td>13800138000</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="lead">示例行里的姓名、手机号是例子。导入前删掉这一行。</p>
+    </section>
+
+    <section class="card">
+      <h2>单笔提报</h2>
+      <p>单笔提报入口在「审批管理 / 线索管理」。点「扫码提报」，支付宝扫码后打开「事故车线索提报」。</p>
+      <p>这一页已有介绍人手机号，没有介绍人姓名。在介绍人手机号上方新增介绍人姓名，放在事故位置和介绍人手机号之间。选填，和介绍人手机号一样。姓名、手机号做基础格式校验。</p>
+      <p>线索管理列表里的「介绍人」改名为「介绍人手机号」，这一列仍是现在的手机号。在它前面新增「介绍人姓名」。设置可见字段和导出用这两个名称。</p>
+      <figure>
+        <img src="assets/accident-clue-import/03-scan.png" alt="线索管理扫码提报" />
+      </figure>
+      <figure>
+        <img class="phone" src="assets/accident-clue-import/04-form.png" alt="事故车线索提报页" />
+      </figure>
+      <figure>
+        <img src="assets/accident-clue-import/05-list-rename.png" alt="线索管理列表中的介绍人列" />
+      </figure>
+    </section>
+  </div>
+</body>
+</html>
